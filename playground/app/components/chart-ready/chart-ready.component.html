@@ -1,0 +1,28 @@
+<fs-chart
+  #chart
+  [type]="chartType"
+  [data]="data"
+  [columns]="columns"
+  [options]="options"
+  (ready)="onReady()">
+</fs-chart>
+
+<div class="state">
+  <div>(ready) output fired: <strong>{{ readyFired ? 'yes' : 'no' }}</strong></div>
+  <div>ready | async emitted: <strong>{{ (chart.ready | async) ? 'yes' : 'no' }}</strong></div>
+</div>
+
+@if (chart.ready | async) {
+  <div class="legend">
+    @for (item of legend; track item.text) {
+      <span class="item">
+        <span
+          class="icon"
+          [style.background-color]="item.color"></span>
+        {{ item.text }}
+      </span>
+    }
+  </div>
+} @else {
+  <div class="waiting">Legend hidden — still waiting for the chart's ready event</div>
+}

@@ -178,8 +178,11 @@ export class FsChartComponent implements ChartBase, OnChanges, OnDestroy, AfterV
           this._initialized = true;
         }),
         tap(() => {
-          this._drawChart();
+          // Google fires 'ready' during draw(), so the listeners have to exist first or the
+          // event — and everything gated on it — is missed. Safe to register before drawing
+          // because this.chart is only touched inside the ready callback.
           this._registerChartEvents();
+          this._drawChart();
         }),
       )
       .subscribe();

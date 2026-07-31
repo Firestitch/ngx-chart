@@ -1,0 +1,29 @@
+.state {
+  margin-bottom: 10px;
+}
+
+.legend {
+  display: flex;
+
+  .item {
+    display: flex;
+    align-items: center;
+
+    &:not(:last-child) {
+      margin-right: 30px;
+    }
+
+    .icon {
+      display: inline-block;
+      min-width: 20px;
+      min-height: 20px;
+      margin-right: 3px;
+      border-radius: 2px;
+    }
+  }
+}
+
+.waiting {
+  color: #999;
+  font-style: italic;
+}
