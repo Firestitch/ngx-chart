@@ -1,7 +1,7 @@
 import { ModuleWithProviders, NgModule } from '@angular/core';
 
 import {
-  FsChartBarComponent, FsChartColumnComponent,
+  FsChartAreaComponent, FsChartBarComponent, FsChartColumnComponent,
   FsChartComponent, FsChartLineComponent,
 } from './components';
 
@@ -9,12 +9,14 @@ import {
 @NgModule({
     imports: [
         FsChartComponent,
+        FsChartAreaComponent,
         FsChartBarComponent,
         FsChartColumnComponent,
         FsChartLineComponent
     ],
     exports: [
         FsChartComponent,
+        FsChartAreaComponent,
         FsChartColumnComponent,
         FsChartBarComponent,
         FsChartLineComponent,

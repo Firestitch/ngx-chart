@@ -1,0 +1,8 @@
+@import '../styles/styles.scss';
+
+// The host element *is* the Google Charts container, so it has to be a block —
+// an inline host gives the chart nothing to draw into.
+:host {
+  display: block;
+  width: 100%;
+}
